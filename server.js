@@ -156,12 +156,17 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));
 });
 
-// Iniciar servidor
-app.listen(PORT, () => {
-  console.log(`🚀 Servidor ejecutándose en http://localhost:${PORT}`);
-  console.log(`📊 API REST disponible en http://localhost:${PORT}/api/usuarios`);
-  console.log(`🌐 Frontend servido desde Express`);
-});
+// Exportamos la app para poder testearla
+module.exports = app;
+
+// Iniciamos el servidor solo si se ejecuta directamente
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`🚀 Servidor ejecutándose en http://localhost:${PORT}`);
+    console.log(`📊 API REST disponible en http://localhost:${PORT}/api/usuarios`);
+    console.log(`🌐 Frontend servido desde Express`);
+  });
+}
 
 /*
 INTEGRACIÓN CON FIREBASE:
